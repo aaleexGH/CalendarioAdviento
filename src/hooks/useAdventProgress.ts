@@ -5,6 +5,7 @@ const STORAGE_KEY = 'yaiza_ascii_advent_2026_v2';
 
 export interface AdventProgressState {
   openedDays: number[];
+  /** Conservado sincronizado por compatibilidad con copias de seguridad previas */
   solvedDays: number[];
   quality: QualityPreset;
 }
@@ -21,15 +22,31 @@ function sanitizeQuality(q: unknown): QualityPreset {
   return 'auto';
 }
 
+function mergeDayLists(...lists: unknown[]): number[] {
+  const unique = new Set<number>();
+  for (const list of lists) {
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      const n = Number(item);
+      if (Number.isInteger(n) && n >= 1 && n <= MASTER_CONFIG.TOTAL_DAYS) {
+        unique.add(n);
+      }
+    }
+  }
+  return Array.from(unique).sort((a, b) => a - b);
+}
+
 export function useAdventProgress() {
   const [state, setState] = useState<AdventProgressState>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return DEFAULT_STATE;
       const parsed = JSON.parse(raw);
+      // Migración compatible: fusiona días abiertos y resueltos previos sin borrar progreso
+      const discovered = mergeDayLists(parsed.openedDays, parsed.solvedDays);
       return {
-        openedDays: Array.isArray(parsed.openedDays) ? parsed.openedDays : [],
-        solvedDays: Array.isArray(parsed.solvedDays) ? parsed.solvedDays : [],
+        openedDays: discovered,
+        solvedDays: discovered,
         quality: sanitizeQuality(parsed.quality),
       };
     } catch {
@@ -47,26 +64,12 @@ export function useAdventProgress() {
 
   const markDayOpened = useCallback((day: number) => {
     setState((prev) => {
-      if (prev.openedDays.includes(day)) return prev;
+      if (prev.openedDays.includes(day) && prev.solvedDays.includes(day)) return prev;
+      const next = mergeDayLists(prev.openedDays, prev.solvedDays, [day]);
       return {
         ...prev,
-        openedDays: [...prev.openedDays, day].sort((a, b) => a - b),
-      };
-    });
-  }, []);
-
-  const markDaySolved = useCallback((day: number) => {
-    setState((prev) => {
-      const nextOpened = prev.openedDays.includes(day)
-        ? prev.openedDays
-        : [...prev.openedDays, day].sort((a, b) => a - b);
-      const nextSolved = prev.solvedDays.includes(day)
-        ? prev.solvedDays
-        : [...prev.solvedDays, day].sort((a, b) => a - b);
-      return {
-        ...prev,
-        openedDays: nextOpened,
-        solvedDays: nextSolved,
+        openedDays: next,
+        solvedDays: next,
       };
     });
   }, []);
@@ -75,7 +78,7 @@ export function useAdventProgress() {
     setState((prev) => ({ ...prev, quality }));
   }, []);
 
-  const solveAllForTesting = useCallback(() => {
+  const discoverAllForTesting = useCallback(() => {
     const all24 = Array.from({ length: MASTER_CONFIG.TOTAL_DAYS }, (_, i) => i + 1);
     setState((prev) => ({
       ...prev,
@@ -97,30 +100,27 @@ export function useAdventProgress() {
         project: MASTER_CONFIG.PROJECT_TITLE,
         recipient: MASTER_CONFIG.RECIPIENT_NAME,
         exportedAt: new Date().toISOString(),
-        ...state,
+        openedDays: state.openedDays,
+        solvedDays: state.openedDays,
+        quality: state.quality,
       },
       null,
       2
     );
   }, [state]);
 
-  const importProgress = useCallback((jsonStr: string): boolean => {
+  const importProgress = useCallback((jsonString: string): boolean => {
     try {
-      const parsed = JSON.parse(jsonStr);
-      if (!Array.isArray(parsed.openedDays) || !Array.isArray(parsed.solvedDays)) {
+      const parsed = JSON.parse(jsonString);
+      if (!parsed || (!Array.isArray(parsed.openedDays) && !Array.isArray(parsed.solvedDays))) {
         return false;
       }
-      const validOpened = parsed.openedDays.filter(
-        (d: unknown) => typeof d === 'number' && d >= 1 && d <= 24
-      );
-      const validSolved = parsed.solvedDays.filter(
-        (d: unknown) => typeof d === 'number' && d >= 1 && d <= 24
-      );
-      setState((prev) => ({
-        ...prev,
-        openedDays: validOpened,
-        solvedDays: validSolved,
-      }));
+      const discovered = mergeDayLists(parsed.openedDays, parsed.solvedDays);
+      setState({
+        openedDays: discovered,
+        solvedDays: discovered,
+        quality: sanitizeQuality(parsed.quality),
+      });
       return true;
     } catch {
       return false;
@@ -128,13 +128,11 @@ export function useAdventProgress() {
   }, []);
 
   return {
-    openedDays: state.openedDays,
-    solvedDays: state.solvedDays,
+    discoveredDays: state.openedDays,
     quality: state.quality,
     markDayOpened,
-    markDaySolved,
     setQuality,
-    solveAllForTesting,
+    discoverAllForTesting,
     resetProgress,
     exportProgress,
     importProgress,

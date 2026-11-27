@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Volume2,
   VolumeX,
-  BookOpen,
   Grid,
   SlidersHorizontal,
   Sparkles,
@@ -11,12 +10,11 @@ import {
 import { MASTER_CONFIG, QualityPreset } from '../../configuration/masterConfig';
 
 interface HeaderProps {
-  solvedCount: number;
+  discoveredCount: number;
   quality: QualityPreset;
   onChangeQuality: (q: QualityPreset) => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
-  onOpenGuide: () => void;
   onOpenAlbum: () => void;
   onLaunchFinale: () => void;
   onOpenQaGallery?: () => void;
@@ -24,30 +22,30 @@ interface HeaderProps {
   onToggleDevUnlockAll: () => void;
   simulatedDay: number | null;
   onSetSimulatedDay: (d: number | null) => void;
-  onSolveAllForTesting: () => void;
+  onDiscoverAllForTesting: () => void;
   onResetProgress: () => void;
 }
 
-function getSymbolicLycorisStage(solvedCount: number): { label: string; art: string[] } {
-  if (solvedCount === 0) {
+function getSymbolicLycorisStage(discoveredCount: number): { label: string; art: string[] } {
+  if (discoveredCount === 0) {
     return {
       label: 'Semilla en la penumbra',
       art: ['   . · .   ', '    (o)    ', '   ¯¯|¯¯   '],
     };
   }
-  if (solvedCount < 7) {
+  if (discoveredCount < 7) {
     return {
       label: 'Brote carmesí',
       art: ['    \\|/    ', '    ▐█▌    ', '   ¯¯|¯¯   '],
     };
   }
-  if (solvedCount < 14) {
+  if (discoveredCount < 14) {
     return {
       label: 'Capullo de medianoche',
       art: ['  \\ \\|/ /  ', '   ▀███▀   ', '    ▐█▌    '],
     };
   }
-  if (solvedCount < 24) {
+  if (discoveredCount < 24) {
     return {
       label: 'Floración de invierno',
       art: [' * \\\\|// * ', '  ▀██▓██▀  ', '    ▐█▌    '],
@@ -61,12 +59,11 @@ function getSymbolicLycorisStage(solvedCount: number): { label: string; art: str
 
 export const Header: React.FC<HeaderProps> = React.memo(
   ({
-    solvedCount,
+    discoveredCount,
     quality,
     onChangeQuality,
     soundEnabled,
     onToggleSound,
-    onOpenGuide,
     onOpenAlbum,
     onLaunchFinale,
     onOpenQaGallery,
@@ -74,11 +71,11 @@ export const Header: React.FC<HeaderProps> = React.memo(
     onToggleDevUnlockAll,
     simulatedDay,
     onSetSimulatedDay,
-    onSolveAllForTesting,
+    onDiscoverAllForTesting,
     onResetProgress,
   }) => {
     const [showDevPanel, setShowDevPanel] = useState(false);
-    const flowerStage = getSymbolicLycorisStage(solvedCount);
+    const flowerStage = getSymbolicLycorisStage(discoveredCount);
 
     return (
       <header className="relative z-10 pt-8 pb-6 md:pt-12 md:pb-8 px-4 sm:px-6 max-w-6xl mx-auto flex flex-col items-center text-center">
@@ -90,17 +87,8 @@ export const Header: React.FC<HeaderProps> = React.memo(
           <div className="flex items-center space-x-5">
             <button
               type="button"
-              onClick={onOpenGuide}
-              className="flex items-center space-x-1.5 font-serif italic text-sm text-[#E8E3DE]/85 hover:text-[#B89B59] transition-colors cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#B89B59]" />
-              <span>Códice ASCII</span>
-            </button>
-
-            <button
-              type="button"
               onClick={onOpenAlbum}
-              className="flex items-center space-x-1.5 font-serif italic text-sm text-[#E8E3DE]/85 hover:text-[#B89B59] transition-colors cursor-pointer"
+              className="flex items-center space-x-1.5 font-serif italic text-sm text-[#E8E3DE]/82 hover:text-[#B89B59] transition-colors cursor-pointer"
             >
               <Grid className="w-3.5 h-3.5 text-[#A51D35]" />
               <span>Álbum</span>
@@ -108,24 +96,24 @@ export const Header: React.FC<HeaderProps> = React.memo(
           </div>
 
           <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-1.5 font-serif italic text-xs text-[#E8E3DE]/65">
+            <div className="flex items-center space-x-1.5 font-serif italic text-xs text-[#E8E3DE]/60">
               <label htmlFor="ascii-quality-select">Detalle:</label>
               <select
                 id="ascii-quality-select"
                 value={quality}
                 onChange={(e) => onChangeQuality(e.target.value as QualityPreset)}
-                className="bg-[#141217] text-[#B89B59] focus:outline-none cursor-pointer border border-[#B89B59]/30 rounded px-1.5 py-0.5"
+                className="bg-[#0D0B10] text-[#B89B59] focus:outline-none cursor-pointer border border-[#E8E3DE]/15 rounded px-1.5 py-0.5"
               >
-                <option value="auto" className="bg-[#141217] text-[#E8E3DE]">
+                <option value="auto" className="bg-[#0D0B10] text-[#E8E3DE]">
                   Automático
                 </option>
-                <option value="low" className="bg-[#141217] text-[#E8E3DE]">
+                <option value="low" className="bg-[#0D0B10] text-[#E8E3DE]">
                   Bajo
                 </option>
-                <option value="medium" className="bg-[#141217] text-[#E8E3DE]">
+                <option value="medium" className="bg-[#0D0B10] text-[#E8E3DE]">
                   Medio
                 </option>
-                <option value="high" className="bg-[#141217] text-[#E8E3DE]">
+                <option value="high" className="bg-[#0D0B10] text-[#E8E3DE]">
                   Alto
                 </option>
               </select>
@@ -134,7 +122,7 @@ export const Header: React.FC<HeaderProps> = React.memo(
             <button
               type="button"
               onClick={onToggleSound}
-              className="flex items-center space-x-1 font-serif italic text-xs text-[#E8E3DE]/70 hover:text-[#B89B59] transition-colors cursor-pointer"
+              className="flex items-center space-x-1 font-serif italic text-xs text-[#E8E3DE]/65 hover:text-[#B89B59] transition-colors cursor-pointer"
               title={soundEnabled ? 'Silenciar ambiente' : 'Activar ambiente nocturno'}
               aria-label="Alternar sonido ambiental"
             >
@@ -167,7 +155,7 @@ export const Header: React.FC<HeaderProps> = React.memo(
 
         {/* Panel interno de desarrollo (excluido por completo en producción) */}
         {import.meta.env.DEV && showDevPanel && (
-          <div className="w-full rounded-xl border border-[#B89B59]/40 bg-[#141217] p-4 mb-7 text-left text-xs">
+          <div className="w-full rounded-xl border border-[#B89B59]/40 bg-[#0D0B10] p-4 mb-7 text-left text-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E8E3DE]/15">
               <div>
                 <strong className="font-mono text-[#B89B59] block">
@@ -200,10 +188,10 @@ export const Header: React.FC<HeaderProps> = React.memo(
 
                 <button
                   type="button"
-                  onClick={onSolveAllForTesting}
+                  onClick={onDiscoverAllForTesting}
                   className="px-3 py-1.5 rounded bg-[#B89B59] text-[#09090D] font-mono font-bold text-xs cursor-pointer"
                 >
-                  Resolver 24
+                  Descubrir 24
                 </button>
 
                 <button
@@ -212,7 +200,7 @@ export const Header: React.FC<HeaderProps> = React.memo(
                   className="px-3 py-1.5 rounded bg-[#48101D] border border-[#B89B59]/60 text-[#B89B59] font-mono text-xs cursor-pointer flex items-center space-x-1"
                 >
                   <Sparkles className="w-3 h-3" />
-                  <span>Final</span>
+                  <span>Carta Final</span>
                 </button>
 
                 <button
@@ -265,18 +253,18 @@ export const Header: React.FC<HeaderProps> = React.memo(
         {/* Emblema mínimo de la Lycoris radiata */}
         <div
           className="mb-3 flex flex-col items-center"
-          title={`${flowerStage.label} (${solvedCount}/24)`}
+          title={`${flowerStage.label} (${discoveredCount}/24)`}
         >
-          <pre className="font-mono text-[10px] leading-[1.12] text-[#A51D35] select-none">
+          <pre className="font-mono text-[10px] leading-[1.12] text-[#A51D35]/85 select-none">
             {flowerStage.art.join('\n')}
           </pre>
-          <span className="font-serif italic text-[11px] text-[#B89B59]/80 mt-1.5">
+          <span className="font-serif italic text-[11px] text-[#B89B59]/75 mt-1.5">
             {MASTER_CONFIG.DEDICATION}
           </span>
         </div>
 
         {/* Título Principal */}
-        <h1 className="font-serif text-3xl sm:text-5xl md:text-[3.4rem] font-light tracking-wide text-[#E8E3DE] max-w-4xl leading-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-[3.4rem] font-light tracking-wide text-[#E8E3DE]/95 max-w-4xl leading-tight">
           {MASTER_CONFIG.PROJECT_TITLE}
         </h1>
       </header>

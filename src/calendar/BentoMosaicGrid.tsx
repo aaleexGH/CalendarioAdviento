@@ -3,8 +3,7 @@ import { SCENES_CATALOG, DaySceneDefinition } from '../scenes/scenesCatalog';
 import { MosaicTile, TileStatus } from './MosaicTile';
 
 interface BentoMosaicGridProps {
-  openedDays: number[];
-  solvedDays: number[];
+  discoveredDays: number[];
   isDayUnlocked: (day: number) => boolean;
   onOpenScene: (scene: DaySceneDefinition) => void;
   onLockedClick: (scene: DaySceneDefinition) => void;
@@ -81,7 +80,7 @@ const EXPLICIT_GRID_CLASSES: Record<number, string> = {
 };
 
 export const BentoMosaicGrid: React.FC<BentoMosaicGridProps> = React.memo(
-  ({ openedDays, solvedDays, isDayUnlocked, onOpenScene, onLockedClick }) => {
+  ({ discoveredDays, isDayUnlocked, onOpenScene, onLockedClick }) => {
     return (
       <main
         aria-label="Calendario de Adviento en cuatro actos"
@@ -111,14 +110,11 @@ export const BentoMosaicGrid: React.FC<BentoMosaicGridProps> = React.memo(
               {act.days.map((dayNum) => {
                 const scene = SCENES_CATALOG.find((s) => s.day === dayNum)!;
                 const unlocked = isDayUnlocked(scene.day);
-                const solved = solvedDays.includes(scene.day);
-                const visited = openedDays.includes(scene.day);
+                const discovered = discoveredDays.includes(scene.day);
 
                 let status: TileStatus = 'locked';
                 if (unlocked) {
-                  if (solved) status = 'completed';
-                  else if (visited) status = 'opened_pending';
-                  else status = 'available';
+                  status = discovered ? 'discovered' : 'available';
                 }
 
                 return (

@@ -11,7 +11,6 @@ import {
 } from '../hybrid/AsciiBakeCache';
 import { getSceneArtProfile, HybridRenderMode } from '../hybrid/SceneArtProfiles';
 import { InteractiveHotspot } from '../core/types';
-import { DiegeticSecretLayer } from '../overlay/DiegeticSecretLayer';
 import { ComposerSceneKey, HighDefSceneComposer } from '../sources/HighDefSceneComposer';
 import { getInternalSourceImage, subscribeSourceLoaded } from '../sources/InternalArtLoader';
 import { Canvas2DAsciiFallback } from '../webgl/Canvas2DAsciiFallback';
@@ -76,7 +75,7 @@ export const CanvasAsciiRenderer: React.FC<CanvasAsciiRendererProps> = ({
   hotspots = [],
   activeHotspotIds = [],
   onToggleHotspot,
-  hideSecretOverlay = false,
+  hideSecretOverlay = true,
   revealAllSecrets = false,
   showRawSource = false,
   splitCompare = false,
@@ -477,17 +476,8 @@ export const CanvasAsciiRenderer: React.FC<CanvasAsciiRendererProps> = ({
           lastBakeMs = 0;
         }
 
-        const dayNum = Number(st.sceneKey);
-        if (!st.hideSecretOverlay && Number.isFinite(dayNum) && dayNum >= 1 && dayNum <= 24) {
-          DiegeticSecretLayer.renderToOverlay(
-            overlayCanvas,
-            dayNum,
-            cols,
-            rows,
-            atlas,
-            st.revealAllSecrets
-          );
-        } else if (overlayCtx) {
+        // Ilustraciones ASCII 100 % limpias, sin códigos numéricos ni etiquetas de acertijo superpuestas
+        if (overlayCtx) {
           overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
         }
 
@@ -644,34 +634,8 @@ export const CanvasAsciiRenderer: React.FC<CanvasAsciiRendererProps> = ({
           </>
         )}
 
-        {!hideSecretOverlay &&
-          hotspots.map((spot) => {
-            const isActive = activeHotspotIds.includes(spot.id);
-            return (
-              <div
-                key={spot.id}
-                style={{ left: `${spot.x * 100}%`, top: `${spot.y * 100}%` }}
-                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-auto"
-              >
-                <button
-                  type="button"
-                  onClick={() => onToggleHotspot?.(spot.id)}
-                  title={spot.label}
-                  aria-label={spot.label}
-                  className={`rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? 'w-5 h-5 border-2 border-[#B89B59] bg-[#A51D35]/55 shadow-[0_0_12px_rgba(184,155,89,0.65)]'
-                      : 'w-4 h-4 border border-[#E8E3DE]/45 bg-[#050508]/45 hover:scale-125 hover:border-[#A51D35]'
-                  }`}
-                />
-                {isActive && spot.revealedText && (
-                  <span className="mt-1 px-1.5 py-0.5 rounded bg-[#09090D]/90 border border-[#B89B59]/60 text-[10px] font-mono text-[#B89B59] whitespace-nowrap pointer-events-none">
-                    {spot.revealedText}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+        {/* Ilustración ASCII limpia sin nodos interactivos ni códigos de acertijo */}
+        {false && !hideSecretOverlay && hotspots.length > 0 && activeHotspotIds.length > 0 && onToggleHotspot && null}
       </div>
     </div>
   );

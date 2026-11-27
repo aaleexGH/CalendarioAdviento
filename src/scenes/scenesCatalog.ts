@@ -50,7 +50,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  .─⌒─.  ', ' ╱  │  ╲ ', ' ·  │  · '],
     abstractHintGlyph: '// || //',
     romanticQuote:
-      '«Incluso en las noches más oscuras, mirarte seguiría siendo mi refugio.»',
+      '«Si Kaneki pudo encontrar su hogar en Touka, yo también tengo muy claro dónde está el mío.»',
     narrative:
       'Bajo el paraguas carmesí, Tokio se vuelve silencio y lluvia mientras dos siluetas comparten un mismo latido.',
     asciiDecimal: 89,
@@ -84,7 +84,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' \\│/ ', ' ─*─ '],
     abstractHintGlyph: '* | *',
     romanticQuote:
-      '«Incluso en la oscuridad más profunda florece algo imposible de olvidar: tú.»',
+      '«Quiero que lo nuestro florezca incluso donde solo crecen Lycoris radiata.»',
     narrative:
       'Sola frente a la noche abisal, la Lycoris radiata despliega catorce estambres dorados y pétalos carmesí que respiran luz.',
     asciiDecimal: 65,
@@ -118,7 +118,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['   ,/   ', '  (  )  ', '  ─┴─   '],
     abstractHintGlyph: '01001001',
     romanticQuote:
-      '«Si hubiera un libro donde escribir destinos, el mío tendría siempre tu nombre.»',
+      '«No necesito escribir nuestro futuro en ningún cuaderno. Prefiero vivirlo contigo.»',
     narrative:
       'Sobre hojas de marfil y tapas oscuras, una manzana lacada gira despacio mientras flotan motas doradas.',
     asciiDecimal: 73,
@@ -152,7 +152,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ╱───╲  ', ' ○──┬──○ '],
     abstractHintGlyph: 'YZ-0x5A',
     romanticQuote:
-      '«La carretera más bonita del mundo no tiene destino: empieza cuando subes conmigo.»',
+      '«Ni un seis cilindros en línea suena tan bien como tu risa.»',
     narrative:
       'En una calle invernal de Tokio, los riñones verticales y las ópticas Angel Eyes recortan la noche sobre asfalto húmedo.',
     asciiDecimal: 90,
@@ -186,7 +186,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ╲ ╱  ', ' ──◇── ', '  ╱ ╲  '],
     abstractHintGlyph: '* 0x41 *',
     romanticQuote:
-      '«En cualquier arena difícil del mundo, te elegiría sin dudar un segundo.»',
+      '«Que el Capitolio se quede con la victoria. Yo me quedo contigo.»',
     narrative:
       'Dorado como una promesa indestructible, el broche del Sinsajo arde despacio rodeado de chispas que ascienden.',
     asciiDecimal: 65,
@@ -220,7 +220,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  .───.  ', ' ╱ ─── ╲ ', '  ╲___╱  '],
     abstractHintGlyph: '[8] [9]',
     romanticQuote:
-      '«Contigo cada curva se vuelve ligera y cada meta merece la pena.»',
+      '«Ni una pole position me haría tanta ilusión como verte.»',
     narrative:
       'Fibra de carbono lacada en rojo y marfil; en la visera oscura se reflejan los focos del circuito antes de la salida.',
     asciiDecimal: 89,
@@ -254,7 +254,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ~   ~  ', ' ┌─┐ ┌─┐ ', ' └─┘ └─┘ '],
     abstractHintGlyph: '< 0x4F >',
     romanticQuote:
-      '«Dos cafés humeantes contigo convierten cualquier tarde gris en mi lugar favorito.»',
+      '«Me tomaría todos los cafés de Anteiku si fueras tú quien estuviera enfrente.»',
     narrative:
       'Sobre madera cálida descansan dos tazas recién servidas; fuera llueve despacio mientras el vapor dibuja espirales doradas.',
     asciiDecimal: 79,
@@ -288,7 +288,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ─┬─   ', '  ╱ ╲═○ '],
     abstractHintGlyph: '0101 0100',
     romanticQuote:
-      '«Eres la chispa cálida que arranca mis mejores días incluso cuando todo pesa.»',
+      '«Pochita le entregó su corazón a Denji; yo tengo bastante claro a quién le entregaría el mío.»',
     narrative:
       'Un brillo naranja envuelve a Pochita mientras la anilla dorada de su cola late al ritmo de pequeñas chispas.',
     asciiDecimal: 84,
@@ -322,7 +322,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' ^   ^ ', '   ^   '],
     abstractHintGlyph: '* 69 *',
     romanticQuote:
-      '«Ninguna etiqueta nos define; elegimos volar juntos contra todo pronóstico.»',
+      '«Una elección puede transformarte. La mía volvería a ser estar contigo.»',
     narrative:
       'Tres cuervos baten las alas sobre un resplandor dorado recordando que el coraje verdadero no pide permiso.',
     asciiDecimal: 69,
@@ -356,7 +356,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ┌───┐  ', ' ═(∘∘)═  '],
     abstractHintGlyph: '069 KM/H',
     romanticQuote:
-      '«Los clásicos no envejecen cuando quien viaja a tu lado los vuelve eternos.»',
+      '«Podría tener el BMW de mis sueños, pero el asiento del copiloto seguiría siendo tuyo.»',
     narrative:
       'Líneas atemporales, aluminio bajo la luna y cuatro aros luminosos mirando el asfalto con serenidad legendaria.',
     asciiDecimal: 69,
@@ -390,7 +390,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  · ◉ ·  ', '  ╲   ╱  '],
     abstractHintGlyph: '0x4C',
     romanticQuote:
-      '«Incluso entre sombras inquietantes, lo único verdadero brilla con color propio.»',
+      '«Te quiero más de lo que Ryuk quiere a las manzanas, y eso ya es decir.»',
     narrative:
       'Ojos carmesí y plumas oscuras vigilan desde arriba una única manzana encendida que concentra toda la luz del lienzo.',
     asciiDecimal: 76,
@@ -424,7 +424,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' ·  *  · ', '  ╱   ╲  ', ' ─  ·  ─ '],
     abstractHintGlyph: '01000101',
     romanticQuote:
-      '«Prométeme que si alguna vez el mundo arde, seguiremos cogiéndonos de la mano.»',
+      '«Te voy a querer más que el fuego a las brasas.»',
     narrative:
       'Chispas doradas ascienden entre ambos mientras el calor de la arena confirma una promesa inquebrantable.',
     asciiDecimal: 69,
@@ -458,7 +458,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['    ╱─  ', ' ──(○)  '],
     abstractHintGlyph: '[ 71 ]',
     romanticQuote:
-      '«Contigo aprendí que los giros bruscos no dan miedo si vamos hacia el mismo lado.»',
+      '«De todas las curvas del circuito, mi favorita sigue siendo la de tu sonrisa.»',
     narrative:
       'Estelas rojas de velocidad y carenado carmesí-dorado abrazan el vértice mientras el disco de freno arde bajo la noche.',
     asciiDecimal: 71,
@@ -492,7 +492,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['   ╭─╮   ', '   ╰─╯   ', '  ─ · ─  '],
     abstractHintGlyph: '[ 0x49 ]',
     romanticQuote:
-      '«Cuando me abrazas, todo lo que dolía encuentra por fin su sitio y se vuelve paz.»',
+      '«Contigo nunca me haría falta esconderme detrás de ninguna máscara.»',
     narrative:
       'Una luna roja enmarca sus siluetas entrelazadas mientras filamentos luminosos envuelven el abrazo con ternura.',
     asciiDecimal: 73,
@@ -526,7 +526,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['   ││    ', ' ┌┐││┌┐  ', ' └┴┴┴┴┘  '],
     abstractHintGlyph: '[ 082 ]',
     romanticQuote:
-      '«No importa cuántas pruebas existan, mi elección siempre tendrá tu nombre.»',
+      '«Entre las cinco facciones, siempre elegiría aquella en la que estuvieras tú.»',
     narrative:
       'Un reflector barre la silueta de los rascacielos sobre cinco emblemas encendidos en oro, carmesí y marfil.',
     asciiDecimal: 82,
@@ -560,7 +560,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['   ( )   ', '  · ─ ·  '],
     abstractHintGlyph: '01001001',
     romanticQuote:
-      '«Los sueños sencillos contigo valen más que todo el oro del universo.»',
+      '«“Muéstrame tus sueños”, le dijo Pochita a Denji. El mío es tan sencillo como desayunar contigo y tenerte cerca al acabar el día.»',
     narrative:
       'Recortados frente a una gran luna de marfil, Denji y Pochita comparten silencio y chispas anaranjadas.',
     asciiDecimal: 73,
@@ -594,7 +594,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['   ╱ ╲   ', '  ╱ │ ╲  ', ' ╱  ·  ╲ '],
     abstractHintGlyph: '[6] [5]',
     romanticQuote:
-      '«Ojalá todos nuestros kilómetros por hacer tengan siempre música y tus manos cerca.»',
+      '«No hay motor que me acelere tanto el corazón como tú, ni carretera mejor que cualquiera contigo.»',
     narrative:
       'Las líneas del carril huyen bajo la noche mientras la berlina carmesí avanza cortando el viento con serenidad potente.',
     asciiDecimal: 65,
@@ -628,7 +628,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ┼   ┼  ', ' ┌┴┐ ┌┴┐ ', ' └─┘ └─┘ '],
     abstractHintGlyph: '[ 0x53 ]',
     romanticQuote:
-      '«Incluso en el tablero más difícil, contigo jugaría siempre en el mismo bando.»',
+      '«Ni L podría calcular con exactitud cuántas ganas tengo de verte cada día.»',
     narrative:
       'Carmesí contra azul zafiro en tensión silenciosa; sobre el tablero gótico cada movimiento apunta hacia la verdad.',
     asciiDecimal: 83,
@@ -662,7 +662,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' ·  ○  · '],
     abstractHintGlyph: '(0)(7)(3)',
     romanticQuote:
-      '«Cada deseo que solté al viento tenía forma de perla y llevaba tu risa dentro.»',
+      '«Como la perla de Peeta o “el diente de león en primavera”, contigo siempre vuelve la calma.»',
     narrative:
       'Vilano dorado que se desprende en cámara lenta hasta rozar el resplandor iridiscente de una perla suspendida.',
     asciiDecimal: 73,
@@ -696,7 +696,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' ═══▸   ', '   ═══▸ '],
     abstractHintGlyph: '~ 69 ~',
     romanticQuote:
-      '«No importa quién cruce primero la meta si somos tú y yo rodando a la par.»',
+      '«Aunque algún día llegue la bandera a cuadros, quiero haber corrido todas las vueltas contigo.»',
     narrative:
       'Dos prototipos 3D compiten brazo a brazo iluminados por torres de estadio, dejando trazos dorados y carmesí en el asfalto.',
     asciiDecimal: 69,
@@ -730,7 +730,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ╭───╮  ', ' ─────── '],
     abstractHintGlyph: '[ 0x4D ]',
     romanticQuote:
-      '«Contigo no hace falta ser valiente a solas: somos hogar y refugio el uno del otro.»',
+      '«Si tuviera que enfrentarme a mis cuatro mayores miedos, me bastaría con tener tu mano.»',
     narrative:
       'Frente al disco cálido del atardecer, dos siluetas permanecen unidas mientras aves doradas cruzan el cielo.',
     asciiDecimal: 77,
@@ -764,7 +764,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ╱  ╱  ╱ ', ' ╱  ╱  ╱  '],
     abstractHintGlyph: '01010000',
     romanticQuote:
-      '«Incluso una tormenta breve deja destellos tan vivos que duran para siempre.»',
+      '«¿Ratón de campo o ratón de ciudad? Mientras estés tú, me da igual dónde nos pille la lluvia.»',
     narrative:
       'Gotas de verano caen inclinadas bajo luces cálidas y destellos suaves que envuelven sus miradas.',
     asciiDecimal: 80,
@@ -798,7 +798,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: ['  ╲ │ ╱  ', ' ── ✦ ── ', '   ╱│╲   '],
     abstractHintGlyph: '[ 0x52 ]',
     romanticQuote:
-      '«Si pudiera regalarte un jardín que nunca se marchite, tendría los colores de cada momento contigo.»',
+      '«Ni doce distritos serían suficientes para encontrar a alguien como tú.»',
     narrative:
       'Once flores tridimensionales despliegan carmesí, oro, magenta y marfil entre estrellas vivas y tallos esmeralda.',
     asciiDecimal: 82,
@@ -832,9 +832,9 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     miniAsciiOrnament: [' ──  ✦  ── ', '  ·  24  ·  '],
     abstractHintGlyph: '* [ 69 ] *',
     romanticQuote:
-      '«24 días, 24 secretos y una última letra esperando abrir nuestro destino final.»',
+      '«¿Real o no real? Que te volvería a elegir cada día de mi vida. Real.»',
     narrative:
-      'Todas nuestras carreteras, símbolos, abrazos y flores desfilan en actos sucesivos hasta revelar la última letra.',
+      'Todas nuestras escenas, carreteras y flores desfilan en actos sucesivos hasta abrir la carta final.',
     asciiDecimal: 69,
     letter: 'E',
     encodingType: 'decimal',

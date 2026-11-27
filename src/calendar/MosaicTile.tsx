@@ -2,7 +2,7 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import { DaySceneDefinition } from '../scenes/scenesCatalog';
 
-export type TileStatus = 'locked' | 'available' | 'opened_pending' | 'completed';
+export type TileStatus = 'locked' | 'available' | 'discovered';
 
 interface MosaicTileProps {
   scene: DaySceneDefinition;
@@ -13,7 +13,7 @@ interface MosaicTileProps {
 
 /**
  * Casilla editorial ultraligera (0 <canvas>, 0 Framer Motion).
- * Muestra número del día, estado, símbolo ASCII minimalista y título limpio,
+ * Muestra número del día, estado, símbolo ASCII minimalista único y título limpio,
  * reservando el motor gráfico HD WebGL2 exclusivamente al abrir el capítulo.
  */
 export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
@@ -32,16 +32,14 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
           return 'bg-[#0A090D] border border-[#E8E3DE]/8 opacity-65 hover:border-[#E8E3DE]/14';
         case 'available':
           return 'bg-[#0D0B10] border border-[#E8E3DE]/12 hover:border-[#A51D35]/50 hover:bg-[#110E15]';
-        case 'opened_pending':
-          return 'bg-[#0F0C12] border border-[#A51D35]/40 hover:border-[#A51D35]/65';
-        case 'completed':
+        case 'discovered':
           return 'bg-[#0D0B10] border border-[#B89B59]/22 hover:border-[#B89B59]/45 hover:bg-[#110E15]';
       }
     };
 
     const ornamentColor = isDay24
       ? 'text-[#B89B59]/55 group-hover:text-[#B89B59]/85'
-      : status === 'completed'
+      : status === 'discovered'
       ? 'text-[#B89B59]/42 group-hover:text-[#B89B59]/72'
       : 'text-[#E8E3DE]/30 group-hover:text-[#E8E3DE]/60';
 
@@ -62,13 +60,7 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
         aria-label={`Día ${scene.day}: ${
           status === 'locked'
             ? `Capítulo del ${scene.day} de diciembre`
-            : `${scene.title} (${
-                status === 'completed'
-                  ? `Letra ${scene.letter}`
-                  : status === 'opened_pending'
-                  ? 'Abierto, secreto pendiente'
-                  : 'Disponible'
-              })`
+            : `${scene.title} (${status === 'discovered' ? 'Descubierto' : 'Disponible'})`
         }`}
         className={`group relative rounded-lg overflow-hidden flex flex-col justify-between p-3.5 sm:p-4 cursor-pointer select-none transition-all duration-200 hover:-translate-y-0.5 ${gridPlacementClass} ${getVignetteStyle()}`}
       >
@@ -79,8 +71,8 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
               className={`font-serif leading-none tracking-tight ${
                 isDay24
                   ? 'text-3xl sm:text-4xl text-[#B89B59] font-medium'
-                  : status === 'completed'
-                  ? 'text-2xl sm:text-[1.75rem] text-[#B89B59]'
+                  : status === 'discovered'
+                  ? 'text-2xl sm:text-[1.75rem] text-[#B89B59]/90'
                   : status === 'locked'
                   ? 'text-2xl text-[#E8E3DE]/30'
                   : 'text-2xl sm:text-[1.75rem] text-[#E8E3DE]'
@@ -90,7 +82,7 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
             </span>
 
             {!isDay02 && status !== 'locked' && (
-              <span className="font-mono text-[10px] tracking-wider uppercase text-[#E8E3DE]/45 hidden sm:inline">
+              <span className="font-mono text-[10px] tracking-wider uppercase text-[#E8E3DE]/40 hidden sm:inline">
                 {scene.themeLabel.split('·')[0].trim()}
               </span>
             )}
@@ -98,36 +90,31 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
 
           <div className="shrink-0">
             {status === 'locked' && (
-              <span className="inline-flex items-center p-1 rounded border border-[#48101D]/60 text-[#E8E3DE]/40">
+              <span className="inline-flex items-center p-1 rounded border border-[#E8E3DE]/12 text-[#E8E3DE]/35">
                 <Lock className="w-2.5 h-2.5" />
               </span>
             )}
 
             {status === 'available' && (
               <span
-                className="inline-block w-2 h-2 rounded-full bg-[#A51D35] mt-1.5"
+                className="inline-block w-1.5 h-1.5 rounded-full bg-[#A51D35]/85 mt-1.5"
                 title="Disponible"
               />
             )}
 
-            {status === 'opened_pending' && (
-              <span className="inline-block px-1.5 py-0.5 rounded border border-[#A51D35] text-[9px] font-mono uppercase tracking-wider text-[#A51D35]">
-                Enigma
-              </span>
-            )}
-
-            {status === 'completed' && (
+            {status === 'discovered' && (
               <span
-                className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded border border-[#B89B59]/75 font-mono text-xs font-semibold text-[#B89B59]"
-                title={`Letra descifrada: ${scene.letter}`}
+                className="inline-flex items-center justify-center text-xs text-[#B89B59]/80"
+                title="Día descubierto"
+                aria-hidden="true"
               >
-                {scene.letter}
+                ✦
               </span>
             )}
           </div>
         </div>
 
-        {/* Emblema ASCII tipográfico ligero (Cero canvas en mosaico) */}
+        {/* Emblema ASCII tipográfico ligero y único */}
         <div className="my-auto py-2 flex items-center justify-center pointer-events-none">
           {status !== 'locked' ? (
             <pre
@@ -138,7 +125,7 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
               {scene.miniAsciiOrnament.join('\n')}
             </pre>
           ) : (
-            <pre className="font-mono text-[10px] text-[#A51D35]/45 tracking-[0.22em] text-center">
+            <pre className="font-mono text-[10px] text-[#A51D35]/40 tracking-[0.22em] text-center">
               {scene.abstractHintGlyph}
             </pre>
           )}
@@ -153,13 +140,13 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
                 : isDay24
                 ? 'text-lg sm:text-2xl font-normal text-[#E8E3DE]'
                 : 'text-sm sm:text-base font-normal'
-            } ${status === 'locked' ? 'text-[#E8E3DE]/35 italic' : 'text-[#E8E3DE]/95'}`}
+            } ${status === 'locked' ? 'text-[#E8E3DE]/35 italic' : 'text-[#E8E3DE]/92'}`}
           >
             {status === 'locked' ? `${scene.day} de diciembre` : scene.title}
           </h3>
 
           {status !== 'locked' && !isDay02 && (
-            <p className="font-sans text-[11px] text-[#E8E3DE]/55 leading-tight mt-0.5 line-clamp-1">
+            <p className="font-sans text-[11px] text-[#E8E3DE]/48 leading-tight mt-0.5 line-clamp-1">
               {scene.sceneSummary}
             </p>
           )}

@@ -41,13 +41,15 @@ export const MASTER_CONFIG = {
   SECRET_MESSAGE_FORMATTED: 'Yaiza, yo te elegiría siempre.',
 
   FINAL_ROMANTIC_LETTER: {
-    salutation: 'Para Yaiza,',
+    salutation: 'Yaiza:',
     paragraphs: [
-      'En un mundo lleno de oscuridad, volvería a buscarte.',
-      'En cualquier arena, elegiría estar a tu lado.',
-      'En cualquier carretera, querría que fueras mi compañera de viaje.',
-      'No importa cuántas veces cambiara nuestra historia, mi elección seguiría siendo la misma: tú.',
-      'Porque incluso si existieran mil universos distintos, en todos ellos querría encontrarte.',
+      'Me tomaría todos los cafés de Anteiku contigo, te buscaría entre los doce distritos y volvería a elegirte entre todas las facciones.',
+      'Recorrería cualquier carretera contigo, aunque no supiéramos demasiado bien adónde vamos.',
+      'No necesito escribir nuestro futuro en ningún cuaderno ni hacer ningún contrato para saber lo que quiero.',
+      'Quiero seguir compartiendo contigo los días buenos, los malos y esos días normales que terminan siendo mis favoritos.',
+      'Te voy a querer más que el fuego a las brasas.',
+      'Y si alguna vez me preguntaras si todo esto es real o no real, creo que ya sabes cuál sería mi respuesta.',
+      'Real.',
     ],
     closing: 'Feliz Navidad, Yaiza.',
     signature: 'Te quiero.',

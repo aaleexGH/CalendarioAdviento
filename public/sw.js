@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yaiza-advent-pages-v2';
+const CACHE_NAME = 'yaiza-advent-pages-v3';
 
 const APP_SHELL = [
   './',
