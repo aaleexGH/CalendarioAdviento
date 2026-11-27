@@ -47,7 +47,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'tokyo_ghoul',
     themeLabel: 'Tokyo Ghoul · Lluvia Nocturna',
     tileSize: 'large',
-    miniAsciiOrnament: ['   .·´¯¯`·.   ', '  /  /|\\   \\  ', '    ■ | ▌     '],
+    miniAsciiOrnament: ['  .─⌒─.  ', ' ╱  │  ╲ ', ' ·  │  · '],
     abstractHintGlyph: '// || //',
     romanticQuote:
       '«Incluso en las noches más oscuras, mirarte seguiría siendo mi refugio.»',
@@ -81,7 +81,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'tokyo_ghoul',
     themeLabel: 'Tokyo Ghoul · Lycoris radiata',
     tileSize: 'small',
-    miniAsciiOrnament: ['  \\ | /  ', '  *▓▓▓*  ', '    |    '],
+    miniAsciiOrnament: [' \\│/ ', ' ─*─ '],
     abstractHintGlyph: '* | *',
     romanticQuote:
       '«Incluso en la oscuridad más profunda florece algo imposible de olvidar: tú.»',
@@ -115,7 +115,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'death_note',
     themeLabel: 'Death Note · Manzana Carmesí',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   _\\/_   ', '  (████)  ', '  `~~~~´  '],
+    miniAsciiOrnament: ['   ,/   ', '  (  )  ', '  ─┴─   '],
     abstractHintGlyph: '01001001',
     romanticQuote:
       '«Si hubiera un libro donde escribir destinos, el mío tendría siempre tu nombre.»',
@@ -149,7 +149,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'bmw',
     themeLabel: 'Motor · BMW M4 Competition',
     tileSize: 'vertical',
-    miniAsciiOrnament: ['  ______  ', ' /[_||_]\\ ', ' (O)==(O) '],
+    miniAsciiOrnament: ['  ╱───╲  ', ' ○──┬──○ '],
     abstractHintGlyph: 'YZ-0x5A',
     romanticQuote:
       '«La carretera más bonita del mundo no tiene destino: empieza cuando subes conmigo.»',
@@ -183,7 +183,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'hunger_games',
     themeLabel: 'Los Juegos del Hambre · Sinsajo',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['  ,-**-,  ', ' / <\\\\> \\ ', '  `----´  '],
+    miniAsciiOrnament: ['  ╲ ╱  ', ' ──◇── ', '  ╱ ╲  '],
     abstractHintGlyph: '* 0x41 *',
     romanticQuote:
       '«En cualquier arena difícil del mundo, te elegiría sin dudar un segundo.»',
@@ -217,7 +217,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'motogp',
     themeLabel: 'Motor · Casco MotoGP',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   .--.   ', '  /====\\  ', '  \\____/  '],
+    miniAsciiOrnament: ['  .───.  ', ' ╱ ─── ╲ ', '  ╲___╱  '],
     abstractHintGlyph: '[8] [9]',
     romanticQuote:
       '«Contigo cada curva se vuelve ligera y cada meta merece la pena.»',
@@ -251,7 +251,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'tokyo_ghoul',
     themeLabel: 'Tokyo Ghoul · Café Anteiku',
     tileSize: 'large',
-    miniAsciiOrnament: ['   (  )   ', '  |████|  ', '  `----´  '],
+    miniAsciiOrnament: ['  ~   ~  ', ' ┌─┐ ┌─┐ ', ' └─┘ └─┘ '],
     abstractHintGlyph: '< 0x4F >',
     romanticQuote:
       '«Dos cafés humeantes contigo convierten cualquier tarde gris en mi lugar favorito.»',
@@ -285,7 +285,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'chainsaw_man',
     themeLabel: 'Chainsaw Man · Pochita',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   /||\\   ', '  (o^^o)  ', '   `--´   '],
+    miniAsciiOrnament: ['  ─┬─   ', '  ╱ ╲═○ '],
     abstractHintGlyph: '0101 0100',
     romanticQuote:
       '«Eres la chispa cálida que arranca mis mejores días incluso cuando todo pesa.»',
@@ -319,7 +319,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'divergent',
     themeLabel: 'Divergente · Tres Cuervos',
     tileSize: 'small',
-    miniAsciiOrnament: [' \\ /  \\ / ', '  v    v  ', '    \\ /   '],
+    miniAsciiOrnament: [' ^   ^ ', '   ^   '],
     abstractHintGlyph: '* 69 *',
     romanticQuote:
       '«Ninguna etiqueta nos define; elegimos volar juntos contra todo pronóstico.»',
@@ -353,7 +353,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'bmw',
     themeLabel: 'Motor · BMW M3 E46',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['  ______  ', ' /_[°°]_\\ ', ' (o)==(o) '],
+    miniAsciiOrnament: ['  ┌───┐  ', ' ═(∘∘)═  '],
     abstractHintGlyph: '069 KM/H',
     romanticQuote:
       '«Los clásicos no envejecen cuando quien viaja a tu lado los vuelve eternos.»',
@@ -387,7 +387,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'death_note',
     themeLabel: 'Death Note · Ryuk y Manzana',
     tileSize: 'vertical',
-    miniAsciiOrnament: ['  ( @ )   ', '   /|\\    ', '  [ ● ]   '],
+    miniAsciiOrnament: ['  · ◉ ·  ', '  ╲   ╱  '],
     abstractHintGlyph: '0x4C',
     romanticQuote:
       '«Incluso entre sombras inquietantes, lo único verdadero brilla con color propio.»',
@@ -421,7 +421,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'hunger_games',
     themeLabel: 'Los Juegos del Hambre · Katniss y Peeta',
     tileSize: 'large',
-    miniAsciiOrnament: ['   * . *  ', '  (o)(o)  ', '  /||||\\  '],
+    miniAsciiOrnament: [' ·  *  · ', '  ╱   ╲  ', ' ─  ·  ─ '],
     abstractHintGlyph: '01000101',
     romanticQuote:
       '«Prométeme que si alguna vez el mundo arde, seguiremos cogiéndonos de la mano.»',
@@ -455,7 +455,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'motogp',
     themeLabel: 'Motor · MotoGP en Curva',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['    __/o  ', '  _(©)_/  ', '  ~~~~~   '],
+    miniAsciiOrnament: ['    ╱─  ', ' ──(○)  '],
     abstractHintGlyph: '[ 71 ]',
     romanticQuote:
       '«Contigo aprendí que los giros bruscos no dan miedo si vamos hacia el mismo lado.»',
@@ -489,7 +489,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'tokyo_ghoul',
     themeLabel: 'Tokyo Ghoul · Kaneki y Touka',
     tileSize: 'vertical',
-    miniAsciiOrnament: ['   (   )  ', '   /o_o\\  ', '   \\███/  '],
+    miniAsciiOrnament: ['   ╭─╮   ', '   ╰─╯   ', '  ─ · ─  '],
     abstractHintGlyph: '[ 0x49 ]',
     romanticQuote:
       '«Cuando me abrazas, todo lo que dolía encuentra por fin su sitio y se vuelve paz.»',
@@ -523,7 +523,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'divergent',
     themeLabel: 'Divergente · Chicago y Facciones',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['  | |██|  ', ' ||████|| ', '  o o * o '],
+    miniAsciiOrnament: ['   ││    ', ' ┌┐││┌┐  ', ' └┴┴┴┴┘  '],
     abstractHintGlyph: '[ 082 ]',
     romanticQuote:
       '«No importa cuántas pruebas existan, mi elección siempre tendrá tu nombre.»',
@@ -557,7 +557,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'chainsaw_man',
     themeLabel: 'Chainsaw Man · Denji y Pochita',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   (O)    ', '  /| |\\   ', '  (o^o)   '],
+    miniAsciiOrnament: ['   ( )   ', '  · ─ ·  '],
     abstractHintGlyph: '01001001',
     romanticQuote:
       '«Los sueños sencillos contigo valen más que todo el oro del universo.»',
@@ -591,7 +591,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'bmw',
     themeLabel: 'Motor · BMW M5 Nocturno',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   /\\     ', '  /==\\==  ', ' - -- --- '],
+    miniAsciiOrnament: ['   ╱ ╲   ', '  ╱ │ ╲  ', ' ╱  ·  ╲ '],
     abstractHintGlyph: '[6] [5]',
     romanticQuote:
       '«Ojalá todos nuestros kilómetros por hacer tengan siempre música y tus manos cerca.»',
@@ -625,7 +625,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'death_note',
     themeLabel: 'Death Note · Light vs L',
     tileSize: 'large',
-    miniAsciiOrnament: [' (•) vs [L]', ' ▓▓▓▓▓▓▓▓ ', '  ██░░██  '],
+    miniAsciiOrnament: ['  ┼   ┼  ', ' ┌┴┐ ┌┴┐ ', ' └─┘ └─┘ '],
     abstractHintGlyph: '[ 0x53 ]',
     romanticQuote:
       '«Incluso en el tablero más difícil, contigo jugaría siempre en el mismo bando.»',
@@ -659,7 +659,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'synthesis',
     themeLabel: 'Poesía Visual · Perla y Luz',
     tileSize: 'small',
-    miniAsciiOrnament: ['   \\|/    ', '  --*-- (O)', '    |     '],
+    miniAsciiOrnament: [' ·  ○  · '],
     abstractHintGlyph: '(0)(7)(3)',
     romanticQuote:
       '«Cada deseo que solté al viento tenía forma de perla y llevaba tu risa dentro.»',
@@ -693,7 +693,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'motogp',
     themeLabel: 'Motor · Duelo MotoGP',
     tileSize: 'horizontal',
-    miniAsciiOrnament: [' _/o   _/o', ' (©)  (©) ', ' ======== '],
+    miniAsciiOrnament: [' ═══▸   ', '   ═══▸ '],
     abstractHintGlyph: '~ 69 ~',
     romanticQuote:
       '«No importa quién cruce primero la meta si somos tú y yo rodando a la par.»',
@@ -727,7 +727,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'divergent',
     themeLabel: 'Divergente · Tris y Cuatro',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['   (   )  ', '  (o)|(o) ', '  / \\ / \\ '],
+    miniAsciiOrnament: ['  ╭───╮  ', ' ─────── '],
     abstractHintGlyph: '[ 0x4D ]',
     romanticQuote:
       '«Contigo no hace falta ser valiente a solas: somos hogar y refugio el uno del otro.»',
@@ -761,7 +761,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'chainsaw_man',
     themeLabel: 'Chainsaw Man · Denji y Reze',
     tileSize: 'horizontal',
-    miniAsciiOrnament: ['  / / / / ', ' (o)  (o) ', '  \\██/    '],
+    miniAsciiOrnament: ['  ╱  ╱  ╱ ', ' ╱  ╱  ╱  '],
     abstractHintGlyph: '01010000',
     romanticQuote:
       '«Incluso una tormenta breve deja destellos tan vivos que duran para siempre.»',
@@ -795,7 +795,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'tokyo_ghoul',
     themeLabel: 'Tokyo Ghoul · Ramo Completo',
     tileSize: 'large',
-    miniAsciiOrnament: [' *\\|/* *\\|/*', '  *▓▓*  *▓▓*', '   \\||||/   '],
+    miniAsciiOrnament: ['  ╲ │ ╱  ', ' ── ✦ ── ', '   ╱│╲   '],
     abstractHintGlyph: '[ 0x52 ]',
     romanticQuote:
       '«Si pudiera regalarte un jardín que nunca se marchite, tendría los colores de cada momento contigo.»',
@@ -829,11 +829,7 @@ export const SCENES_CATALOG: DaySceneDefinition[] = [
     theme: 'synthesis',
     themeLabel: '24 de Diciembre · Gran Síntesis',
     tileSize: 'panoramic',
-    miniAsciiOrnament: [
-      '    ✦  \\  |  /  ✦    ',
-      '   * ═ ▓ ═ ▓ ═ ▓ ═ *   ',
-      '  YAIZA · SIEMPRE TÚ  ',
-    ],
+    miniAsciiOrnament: [' ──  ✦  ── ', '  ·  24  ·  '],
     abstractHintGlyph: '* [ 69 ] *',
     romanticQuote:
       '«24 días, 24 secretos y una última letra esperando abrir nuestro destino final.»',

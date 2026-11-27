@@ -23,25 +23,27 @@ export const MosaicTile: React.FC<MosaicTileProps> = React.memo(
 
     const getVignetteStyle = () => {
       if (isDay24) {
-        return 'bg-[#0e0c12] border border-[#B89B59]/75 hover:border-[#B89B59] shadow-[0_0_24px_rgba(184,155,89,0.12)]';
+        return status === 'locked'
+          ? 'bg-[#0B090E] border border-[#B89B59]/22 opacity-75'
+          : 'bg-[#100D13] border border-[#B89B59]/38 hover:border-[#B89B59]/62 hover:bg-[#130F17]';
       }
       switch (status) {
         case 'locked':
-          return 'bg-[#09090D]/80 border border-[#48101D]/45 opacity-75 hover:opacity-95';
+          return 'bg-[#0A090D] border border-[#E8E3DE]/8 opacity-65 hover:border-[#E8E3DE]/14';
         case 'available':
-          return 'bg-[#141217] border border-[#48101D]/85 hover:border-[#A51D35]';
+          return 'bg-[#0D0B10] border border-[#E8E3DE]/12 hover:border-[#A51D35]/50 hover:bg-[#110E15]';
         case 'opened_pending':
-          return 'bg-[#141217] border border-[#A51D35] hover:border-[#B89B59]';
+          return 'bg-[#0F0C12] border border-[#A51D35]/40 hover:border-[#A51D35]/65';
         case 'completed':
-          return 'bg-[#141217] border border-[#B89B59]/55 hover:border-[#B89B59]';
+          return 'bg-[#0D0B10] border border-[#B89B59]/22 hover:border-[#B89B59]/45 hover:bg-[#110E15]';
       }
     };
 
     const ornamentColor = isDay24
-      ? 'text-[#B89B59]/85 group-hover:text-[#B89B59]'
+      ? 'text-[#B89B59]/55 group-hover:text-[#B89B59]/85'
       : status === 'completed'
-      ? 'text-[#B89B59]/75 group-hover:text-[#B89B59]'
-      : 'text-[#A51D35]/80 group-hover:text-[#A51D35]';
+      ? 'text-[#B89B59]/42 group-hover:text-[#B89B59]/72'
+      : 'text-[#E8E3DE]/30 group-hover:text-[#E8E3DE]/60';
 
     return (
       <article

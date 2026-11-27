@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = React.memo(
         {/* Navegación editorial minimalista */}
         <nav
           aria-label="Utilidades del calendario"
-          className="w-full flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-[#48101D]/45 text-xs"
+          className="w-full flex flex-wrap items-center justify-between gap-3 pb-4 mb-10 border-b border-[#E8E3DE]/10 text-xs"
         >
           <div className="flex items-center space-x-5">
             <button

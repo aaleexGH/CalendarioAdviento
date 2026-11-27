@@ -780,16 +780,17 @@ export class HighDefSceneComposer {
     h: number,
     time: number
   ): void {
-    const cx = w * 0.5 + Math.sin(time * 0.9) * w * 0.28;
-    const grad = ctx.createLinearGradient(w * 0.5, h * 0.88, cx, h * 0.1);
-    grad.addColorStop(0, 'rgba(248, 224, 178, 0.34)');
-    grad.addColorStop(1, 'rgba(248, 224, 178, 0.02)');
+    const cx = w * 0.5 + Math.sin(time * 0.65) * w * 0.26;
+    const grad = ctx.createLinearGradient(w * 0.5, h * 0.88, cx, h * 0.14);
+    grad.addColorStop(0, 'rgba(214, 188, 146, 0.15)');
+    grad.addColorStop(0.65, 'rgba(214, 188, 146, 0.06)');
+    grad.addColorStop(1, 'rgba(214, 188, 146, 0.0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.moveTo(w * 0.46, h * 0.88);
-    ctx.lineTo(cx - w * 0.1, h * 0.08);
-    ctx.lineTo(cx + w * 0.1, h * 0.08);
-    ctx.lineTo(w * 0.54, h * 0.88);
+    ctx.moveTo(w * 0.485, h * 0.88);
+    ctx.lineTo(cx - w * 0.055, h * 0.1);
+    ctx.lineTo(cx + w * 0.055, h * 0.1);
+    ctx.lineTo(w * 0.515, h * 0.88);
     ctx.closePath();
     ctx.fill();
   }

@@ -237,7 +237,7 @@ export function App() {
   const closeScene = useCallback(() => setActiveScene(null), []);
 
   return (
-    <div className="min-h-screen bg-[#09090D] text-[#E6E1DC] relative selection:bg-[#8B0015] selection:text-[#E6E1DC] overflow-x-hidden">
+    <div className="min-h-screen bg-[#07070A] text-[#E6E1DC] relative selection:bg-[#6E1222] selection:text-[#E6E1DC] overflow-x-hidden">
       {/* 1. PRELUDIO CINEMATOGRÁFICO EN ARTE ASCII */}
       {!introFinished && <IntroLoader onComplete={handleFinishIntro} />}
 
@@ -248,12 +248,12 @@ export function App() {
         </Suspense>
       )}
 
-      {/* Luz ambiental mínima sin capas pesadas */}
+      {/* Penumbra ambiental sutil inspirada en la noche del Día 01 */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(139, 0, 21, 0.1) 0%, #09090D 62%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(110, 16, 30, 0.05) 0%, #07070A 60%)',
         }}
         aria-hidden="true"
       />

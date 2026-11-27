@@ -583,25 +583,44 @@ export function renderDeathNoteApple3D(
     const desk = new THREE.Group();
     root.add(desk);
 
-    const coverMat = new THREE.MeshStandardMaterial({ color: 0x1a151e, roughness: 0.55, metalness: 0.25 });
-    const pageMat = new THREE.MeshStandardMaterial({ color: 0xebe3d5, roughness: 0.7 });
+    const coverMat = new THREE.MeshStandardMaterial({ color: 0x221d28, roughness: 0.48, metalness: 0.28 });
+    const spineMat = new THREE.MeshStandardMaterial({ color: 0x8f8899, roughness: 0.42, metalness: 0.35 });
+    const pageEdgeMat = new THREE.MeshStandardMaterial({ color: 0xbfb5a6, roughness: 0.72 });
     const appleMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd41c30,
-      roughness: 0.18,
-      metalness: 0.08,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.12,
+      color: 0xc2192b,
+      roughness: 0.2,
+      metalness: 0.06,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.16,
     });
-    const stemMat = new THREE.MeshStandardMaterial({ color: 0xd4b26a, roughness: 0.45 });
+    const stemMat = new THREE.MeshStandardMaterial({ color: 0xc4a15d, roughness: 0.48 });
 
-    // Cuaderno Death Note inclinado abajo
-    const book = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.18, 2.2), coverMat);
+    // Cuaderno Death Note oscuro encuadernado en cuero (sin mancha blanca plana)
+    const book = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.22, 2.25), coverMat);
     book.position.set(0, -0.58, 0);
-    book.rotation.y = 0.22;
-    const pages = new THREE.Mesh(new THREE.BoxGeometry(3.02, 0.14, 2.02), pageMat);
-    pages.position.set(0, -0.52, 0);
-    pages.rotation.y = 0.22;
-    desk.add(book, pages);
+    book.rotation.y = 0.24;
+
+    // Canto fino de páginas color marfil apagado visible solo en el borde del libro
+    const pageEdge = new THREE.Mesh(new THREE.BoxGeometry(3.12, 0.12, 2.12), pageEdgeMat);
+    pageEdge.position.set(0.04, -0.58, 0.03);
+    pageEdge.rotation.y = 0.24;
+
+    // Tapa superior oscura con nervadura sutil del lomo y marco grabado
+    const topCover = new THREE.Mesh(new THREE.BoxGeometry(3.26, 0.045, 2.26), coverMat);
+    topCover.position.set(0, -0.47, 0);
+    topCover.rotation.y = 0.24;
+
+    const spineTrim = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.055, 2.24), spineMat);
+    spineTrim.position.set(-1.38, -0.46, 0.32);
+    spineTrim.rotation.y = 0.24;
+
+    // Pluma dorada estilizada descansando en diagonal junto a la manzana
+    const quill = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.045, 1.55, 8), stemMat);
+    quill.position.set(0.95, -0.41, 0.38);
+    quill.rotation.z = Math.PI * 0.48;
+    quill.rotation.y = -0.35;
+
+    desk.add(book, pageEdge, topCover, spineTrim, quill);
 
     // Manzana 3D torneada (`LatheGeometry`) con rotación suave
     const points: THREE.Vector2[] = [];

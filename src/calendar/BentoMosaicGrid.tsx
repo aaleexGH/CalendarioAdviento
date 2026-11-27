@@ -12,24 +12,28 @@ interface BentoMosaicGridProps {
 
 const ACTS = [
   {
+    roman: 'Ⅰ',
     actNumber: 'Acto I',
     title: 'Sombras y Comienzo',
     subtitle: 'Días 01 — 06 · Lluvia, destinos cruzados y el primer latido',
     days: [1, 2, 3, 4, 5, 6],
   },
   {
+    roman: 'Ⅱ',
     actNumber: 'Acto II',
     title: 'Refugio y Elección',
     subtitle: 'Días 07 — 12 · Calma entre tormentas, carreteras y verdades',
     days: [7, 8, 9, 10, 11, 12],
   },
   {
+    roman: 'Ⅲ',
     actNumber: 'Acto III',
     title: 'Pulso y Promesa',
     subtitle: 'Días 13 — 18 · Horas decisivas, horizonte y llamas encendidas',
     days: [13, 14, 15, 16, 17, 18],
   },
   {
+    roman: 'Ⅳ',
     actNumber: 'Acto IV',
     title: 'Siempre Tú',
     subtitle: 'Días 19 — 24 · Flores en la tormenta y nuestro único destino',
@@ -81,20 +85,24 @@ export const BentoMosaicGrid: React.FC<BentoMosaicGridProps> = React.memo(
     return (
       <main
         aria-label="Calendario de Adviento en cuatro actos"
-        className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-20 relative z-10 space-y-14"
+        className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-24 relative z-10 space-y-16 sm:space-y-20"
       >
         {ACTS.map((act) => (
-          <section key={act.actNumber} className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#48101D]/55 pb-2.5">
+          <section key={act.actNumber} className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 border-b border-[#E8E3DE]/10 pb-3">
               <div className="flex items-baseline space-x-3">
-                <span className="font-mono text-xs tracking-[0.25em] uppercase text-[#A51D35]">
+                <span className="font-serif text-sm text-[#A51D35]/75 select-none">
+                  {act.roman}
+                </span>
+                <span className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#A51D35]/85">
                   {act.actNumber}
                 </span>
-                <h2 className="font-serif text-xl sm:text-2xl text-[#E8E3DE] font-light tracking-wide">
+                <span className="text-[#E8E3DE]/20 select-none">·</span>
+                <h2 className="font-serif text-xl sm:text-2xl text-[#E8E3DE]/92 font-light tracking-wide">
                   {act.title}
                 </h2>
               </div>
-              <p className="font-serif italic text-xs sm:text-sm text-[#E8E3DE]/55">
+              <p className="font-serif italic text-xs sm:text-sm text-[#E8E3DE]/45">
                 {act.subtitle}
               </p>
             </div>

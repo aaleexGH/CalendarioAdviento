@@ -27,7 +27,7 @@ export const SecretMessageRegister: React.FC<SecretMessageRegisterProps> = React
         aria-label="Hilo criptográfico de 24 letras"
         className="w-full max-w-5xl mx-auto px-4 sm:px-6 mb-12 relative z-10"
       >
-        <div className="border-y border-[#48101D]/60 bg-[#141217]/80 py-4 px-3 sm:px-6">
+        <div className="border-y border-[#E8E3DE]/10 bg-[#0D0B10]/75 py-4 px-3 sm:px-6">
           <div className="flex flex-wrap items-baseline justify-center gap-x-5 gap-y-3">
             {WORD_GROUPS.map((group, gIdx) => (
               <div key={gIdx} className="inline-flex items-baseline space-x-1 sm:space-x-1.5">
@@ -89,7 +89,7 @@ export const SecretMessageRegister: React.FC<SecretMessageRegisterProps> = React
               <button
                 type="button"
                 onClick={onLaunchFinale}
-                className="px-4 py-1.5 rounded-full bg-[#48101D] hover:bg-[#A51D35] border border-[#B89B59] text-[#E8E3DE] font-serif not-italic text-xs tracking-[0.15em] uppercase cursor-pointer flex items-center space-x-1.5 transition-colors"
+                className="px-4 py-1.5 rounded-full bg-[#320D16] hover:bg-[#4D1422] border border-[#B89B59]/50 text-[#E8E3DE]/92 font-serif not-italic text-xs tracking-[0.15em] uppercase cursor-pointer flex items-center space-x-1.5 transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#B89B59]" />
                 <span>Abrir el último destino y carta</span>

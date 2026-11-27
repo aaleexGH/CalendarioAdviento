@@ -275,104 +275,130 @@ export class AnimePortraitArtist {
 
   /** D11 · Death Note: Ryuk y su manzana carmesí emergiendo de las sombras */
   public static paintRyukAndApple(ctx: CanvasRenderingContext2D, w: number, h: number): void {
-    const cx = w * 0.48;
+    const cx = w * 0.5;
     ctx.save();
 
-    // Halo dorsal sombrío-violeta para despegar hombros emplumados del negro
-    const backG = ctx.createRadialGradient(cx, h * 0.42, 16, cx, h * 0.44, w * 0.44);
-    backG.addColorStop(0, 'rgba(130, 120, 165, 0.36)');
-    backG.addColorStop(0.55, 'rgba(145, 18, 40, 0.24)');
+    // Claroscuro nocturno localizado (sin halo plano brillante)
+    const backG = ctx.createRadialGradient(cx, h * 0.34, 14, cx, h * 0.42, w * 0.38);
+    backG.addColorStop(0, 'rgba(92, 74, 112, 0.28)');
+    backG.addColorStop(0.55, 'rgba(110, 14, 30, 0.16)');
     backG.addColorStop(1, 'rgba(3, 3, 6, 0)');
     ctx.fillStyle = backG;
     ctx.fillRect(0, 0, w, h);
 
-    // Hombros altos cubiertos de plumas oscuras con brillo de borde marfil
-    ctx.fillStyle = '#201c2a';
-    ctx.strokeStyle = '#d4cee0';
-    ctx.lineWidth = 2.5;
+    // Alas oscuras de Shinigami recortadas con fino perfilado lunar en penumbra
+    ctx.fillStyle = '#0e0c14';
+    ctx.strokeStyle = 'rgba(162, 152, 184, 0.52)';
+    ctx.lineWidth = 1.8;
     for (let side = -1; side <= 1; side += 2) {
-      for (let f = 0; f < 5; f++) {
+      for (let f = 0; f < 4; f++) {
         ctx.beginPath();
-        ctx.moveTo(cx + side * w * 0.06, h * 0.58);
+        ctx.moveTo(cx + side * w * 0.08, h * 0.42 + f * 12);
         ctx.quadraticCurveTo(
-          cx + side * w * (0.22 + f * 0.03),
-          h * (0.36 + f * 0.05),
-          cx + side * w * (0.36 - f * 0.02),
-          h * (0.52 + f * 0.08)
+          cx + side * w * (0.24 + f * 0.045),
+          h * (0.16 + f * 0.06),
+          cx + side * w * (0.41 - f * 0.03),
+          h * (0.34 + f * 0.1)
         );
-        ctx.lineTo(cx + side * w * 0.14, h * 0.96);
+        ctx.quadraticCurveTo(
+          cx + side * w * (0.26 + f * 0.02),
+          h * (0.38 + f * 0.09),
+          cx + side * w * 0.12,
+          h * (0.56 + f * 0.07)
+        );
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
       }
     }
 
-    // Cabello en cresta puntiaguda icónica de Shinigami
-    ctx.fillStyle = '#14121b';
-    ctx.strokeStyle = '#e2dce8';
-    ctx.lineWidth = 2.2;
+    // Silueta oscura de cabeza y cresta puntiaguda característica en la parte superior
+    ctx.fillStyle = '#0b0a10';
+    ctx.strokeStyle = 'rgba(182, 174, 198, 0.58)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(cx - w * 0.09, h * 0.28);
-    ctx.lineTo(cx - w * 0.15, h * 0.09);
-    ctx.lineTo(cx - w * 0.04, h * 0.17);
-    ctx.lineTo(cx, h * 0.05);
-    ctx.lineTo(cx + w * 0.05, h * 0.16);
-    ctx.lineTo(cx + w * 0.15, h * 0.08);
-    ctx.lineTo(cx + w * 0.09, h * 0.28);
+    ctx.moveTo(cx - w * 0.085, h * 0.3);
+    ctx.lineTo(cx - w * 0.145, h * 0.11);
+    ctx.lineTo(cx - w * 0.055, h * 0.18);
+    ctx.lineTo(cx - w * 0.01, h * 0.06);
+    ctx.lineTo(cx + w * 0.045, h * 0.17);
+    ctx.lineTo(cx + w * 0.14, h * 0.1);
+    ctx.lineTo(cx + w * 0.085, h * 0.3);
+    ctx.quadraticCurveTo(cx, h * 0.46, cx - w * 0.085, h * 0.3);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    // Rostro pálido azul-grisáceo estilizado con pómulos marcados
-    const faceG = ctx.createRadialGradient(cx, h * 0.34, 4, cx, h * 0.36, w * 0.12);
-    faceG.addColorStop(0, '#ebe7f2');
-    faceG.addColorStop(0.65, '#8f89a0');
-    faceG.addColorStop(1, '#2b2636');
-    ctx.fillStyle = faceG;
-    ctx.beginPath();
-    ctx.ellipse(cx, h * 0.35, w * 0.082, h * 0.145, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Ojos ambarinos brillantes con pupila roja
-    [-0.036, 0.036].forEach((ox) => {
-      ctx.fillStyle = '#ffdf70';
+    // Ojos rasgados intensos en oro-ámbar con pupila carmesí emergiendo de la sombra
+    [-1, 1].forEach((side) => {
+      const ex = cx + side * w * 0.042;
+      const ey = h * 0.27;
+      const eyeGlow = ctx.createRadialGradient(ex, ey, 2, ex, ey, 20);
+      eyeGlow.addColorStop(0, 'rgba(245, 198, 92, 0.55)');
+      eyeGlow.addColorStop(0.55, 'rgba(180, 20, 42, 0.22)');
+      eyeGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = eyeGlow;
       ctx.beginPath();
-      ctx.arc(cx + w * ox, h * 0.31, 8.5, 0, Math.PI * 2);
+      ctx.arc(ex, ey, 20, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#b50c22';
+
+      ctx.fillStyle = '#f4cb66';
       ctx.beginPath();
-      ctx.arc(cx + w * ox, h * 0.31, 3.5, 0, Math.PI * 2);
+      ctx.ellipse(ex, ey, 10, 5.5, side * -0.18, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#9c0b1e';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    // Sonrisa característica muy marcada con dientes luminosos
-    ctx.fillStyle = '#f5f2eb';
-    ctx.strokeStyle = '#09090D';
+    // Sonrisa sutil de media luna en penumbra
+    ctx.strokeStyle = 'rgba(220, 212, 224, 0.72)';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(cx - w * 0.06, h * 0.41);
-    ctx.quadraticCurveTo(cx, h * 0.49, cx + w * 0.06, h * 0.41);
-    ctx.quadraticCurveTo(cx, h * 0.43, cx - w * 0.06, h * 0.41);
-    ctx.fill();
+    ctx.moveTo(cx - w * 0.055, h * 0.35);
+    ctx.quadraticCurveTo(cx, h * 0.41, cx + w * 0.055, h * 0.35);
     ctx.stroke();
 
-    // Gran manzana roja luminosa en primer plano derecha sostenida frente al pecho
-    const ax = cx + w * 0.21;
-    const ay = h * 0.62;
-    const ar = Math.min(w, h) * 0.14;
-    const ag = ctx.createRadialGradient(ax - ar * 0.3, ay - ar * 0.3, 3, ax, ay, ar * 1.2);
-    ag.addColorStop(0, '#fff0ec');
-    ag.addColorStop(0.28, '#f52a3f');
-    ag.addColorStop(0.85, '#7a0616');
-    ag.addColorStop(1, '#2a0208');
-    ctx.fillStyle = ag;
-    ctx.strokeStyle = '#ffd5d0';
-    ctx.lineWidth = 2;
+    // Manzana carmesí bilobulada en primer plano iluminada por foco nocturno localizado
+    const ax = cx;
+    const ay = h * 0.68;
+    const ar = Math.min(w, h) * 0.165;
+
+    const appleHalo = ctx.createRadialGradient(ax, ay, ar * 0.3, ax, ay, ar * 1.9);
+    appleHalo.addColorStop(0, 'rgba(180, 22, 42, 0.28)');
+    appleHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = appleHalo;
     ctx.beginPath();
-    ctx.arc(ax, ay, ar, 0, Math.PI * 2);
+    ctx.arc(ax, ay, ar * 1.9, 0, Math.PI * 2);
     ctx.fill();
+
+    const ag = ctx.createRadialGradient(ax - ar * 0.32, ay - ar * 0.32, 3, ax, ay, ar * 1.15);
+    ag.addColorStop(0, '#f8d8d0');
+    ag.addColorStop(0.24, '#d92236');
+    ag.addColorStop(0.75, '#780818');
+    ag.addColorStop(1, '#220207');
+    ctx.fillStyle = ag;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay - ar * 0.78);
+    ctx.bezierCurveTo(ax + ar * 0.95, ay - ar * 1.12, ax + ar * 1.22, ay + ar * 0.45, ax, ay + ar * 0.92);
+    ctx.bezierCurveTo(ax - ar * 1.22, ay + ar * 0.45, ax - ar * 0.95, ay - ar * 1.12, ax, ay - ar * 0.78);
+    ctx.closePath();
+    ctx.fill();
+
+    // Tallo curvado y hoja oscura de la manzana
+    ctx.strokeStyle = '#c8a664';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay - ar * 0.74);
+    ctx.quadraticCurveTo(ax + 4, ay - ar * 1.08, ax + 14, ay - ar * 1.18);
     ctx.stroke();
+
+    ctx.fillStyle = '#3b7e48';
+    ctx.beginPath();
+    ctx.ellipse(ax + 20, ay - ar * 1.02, 13, 5, -0.4, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.restore();
   }
@@ -684,88 +710,121 @@ export class AnimePortraitArtist {
   public static paintLightVsL(ctx: CanvasRenderingContext2D, w: number, h: number): void {
     ctx.save();
 
-    // Escisión dramática en el centro
-    const leftBg = ctx.createRadialGradient(w * 0.25, h * 0.45, 10, w * 0.25, h * 0.45, w * 0.35);
-    leftBg.addColorStop(0, 'rgba(214, 40, 57, 0.52)');
+    // Iluminación localizada en claroscuro (carmesí cálido izquierda vs zafiro lunar derecha)
+    const leftBg = ctx.createRadialGradient(w * 0.28, h * 0.44, 12, w * 0.28, h * 0.48, w * 0.3);
+    leftBg.addColorStop(0, 'rgba(175, 28, 46, 0.34)');
+    leftBg.addColorStop(0.65, 'rgba(95, 16, 28, 0.12)');
     leftBg.addColorStop(1, 'rgba(3, 3, 6, 0)');
     ctx.fillStyle = leftBg;
-    ctx.fillRect(0, 0, w * 0.5, h);
+    ctx.fillRect(0, 0, w * 0.52, h);
 
-    const rightBg = ctx.createRadialGradient(w * 0.75, h * 0.45, 10, w * 0.75, h * 0.45, w * 0.35);
-    rightBg.addColorStop(0, 'rgba(180, 210, 245, 0.46)');
+    const rightBg = ctx.createRadialGradient(w * 0.72, h * 0.44, 12, w * 0.72, h * 0.48, w * 0.3);
+    rightBg.addColorStop(0, 'rgba(128, 164, 212, 0.32)');
+    rightBg.addColorStop(0.65, 'rgba(56, 82, 122, 0.12)');
     rightBg.addColorStop(1, 'rgba(3, 3, 6, 0)');
     ctx.fillStyle = rightBg;
-    ctx.fillRect(w * 0.5, 0, w * 0.5, h);
+    ctx.fillRect(w * 0.48, 0, w * 0.52, h);
 
-    // LIGHT YAGAMI (Izquierda, mirando hacia el centro derecho)
-    ctx.fillStyle = '#241820';
-    ctx.strokeStyle = '#f5d47e';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.06, h);
-    ctx.lineTo(w * 0.1, h * 0.52);
-    ctx.lineTo(w * 0.33, h * 0.56);
-    ctx.lineTo(w * 0.38, h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    // Tablero gótico en perspectiva al pie de la escena
+    const boardTop = h * 0.72;
+    const rows = 4;
+    const cols = 8;
+    for (let r = 0; r < rows; r++) {
+      const t0 = r / rows;
+      const t1 = (r + 1) / rows;
+      const y0 = boardTop + t0 * (h - boardTop);
+      const y1 = boardTop + t1 * (h - boardTop);
+      const halfW0 = w * (0.34 + t0 * 0.16);
+      const halfW1 = w * (0.34 + t1 * 0.16);
+      for (let c = 0; c < cols; c++) {
+        const isLightSq = (r + c) % 2 === 0;
+        const x0L = w * 0.5 - halfW0 + (c / cols) * halfW0 * 2;
+        const x0R = w * 0.5 - halfW0 + ((c + 1) / cols) * halfW0 * 2;
+        const x1L = w * 0.5 - halfW1 + (c / cols) * halfW1 * 2;
+        const x1R = w * 0.5 - halfW1 + ((c + 1) / cols) * halfW1 * 2;
+        ctx.fillStyle = isLightSq ? 'rgba(175, 165, 180, 0.24)' : 'rgba(18, 15, 24, 0.65)';
+        ctx.beginPath();
+        ctx.moveTo(x0L, y0);
+        ctx.lineTo(x0R, y0);
+        ctx.lineTo(x1R, y1);
+        ctx.lineTo(x1L, y1);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
 
-    // Corbata carmesí y cuello blanco de Light
-    ctx.fillStyle = '#D62839';
+    // Helper para esculpir un Rey de ajedrez gótico reconocible con volumen
+    const drawKing = (
+      kx: number,
+      baseY: number,
+      scale: number,
+      bodyGradColors: [string, string, string],
+      rimColor: string
+    ) => {
+      const g = ctx.createLinearGradient(kx - 42 * scale, baseY - 190 * scale, kx + 42 * scale, baseY);
+      g.addColorStop(0, bodyGradColors[0]);
+      g.addColorStop(0.5, bodyGradColors[1]);
+      g.addColorStop(1, bodyGradColors[2]);
+      ctx.fillStyle = g;
+      ctx.strokeStyle = rimColor;
+      ctx.lineWidth = 2.2;
+
+      // Pedestal + fuste torneado + corona abocinada
+      ctx.beginPath();
+      ctx.moveTo(kx - 44 * scale, baseY);
+      ctx.lineTo(kx + 44 * scale, baseY);
+      ctx.lineTo(kx + 38 * scale, baseY - 18 * scale);
+      ctx.quadraticCurveTo(kx + 22 * scale, baseY - 36 * scale, kx + 18 * scale, baseY - 88 * scale);
+      ctx.lineTo(kx + 28 * scale, baseY - 98 * scale);
+      ctx.lineTo(kx + 18 * scale, baseY - 108 * scale);
+      ctx.lineTo(kx + 32 * scale, baseY - 150 * scale);
+      ctx.quadraticCurveTo(kx, baseY - 166 * scale, kx - 32 * scale, baseY - 150 * scale);
+      ctx.lineTo(kx - 18 * scale, baseY - 108 * scale);
+      ctx.lineTo(kx - 28 * scale, baseY - 98 * scale);
+      ctx.lineTo(kx - 18 * scale, baseY - 88 * scale);
+      ctx.quadraticCurveTo(kx - 22 * scale, baseY - 36 * scale, kx - 38 * scale, baseY - 18 * scale);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Cruz superior del Rey
+      ctx.fillStyle = rimColor;
+      ctx.fillRect(kx - 4.5 * scale, baseY - 194 * scale, 9 * scale, 34 * scale);
+      ctx.fillRect(kx - 15 * scale, baseY - 184 * scale, 30 * scale, 8 * scale);
+    };
+
+    // Rey Carmesí-Obsidiana (Light / Kira — Izquierda)
+    drawKing(w * 0.29, h * 0.84, 1.05, ['#f0a878', '#b81d32', '#26060d'], '#f0c57e');
+
+    // Rey Plata-Zafiro (L — Derecha)
+    drawKing(w * 0.71, h * 0.84, 1.05, ['#eaf2fc', '#7896c4', '#162033'], '#d6e5fa');
+
+    // Monograma gótico "L" discreto y reconocible en el cuadrante superior derecho
+    ctx.font = `700 ${Math.round(h * 0.24)}px "Cinzel", Georgia, serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(205, 224, 248, 0.72)';
+    ctx.fillText('L', w * 0.71, h * 0.2);
+
+    // Silueta sutil de manzana carmesí suspendida sobre el Rey de la izquierda
+    const mx = w * 0.29;
+    const my = h * 0.19;
+    const mr = h * 0.068;
+    const mg = ctx.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, 2, mx, my, mr * 1.15);
+    mg.addColorStop(0, '#f6cfc6');
+    mg.addColorStop(0.35, '#c91d30');
+    mg.addColorStop(1, '#3b040c');
+    ctx.fillStyle = mg;
     ctx.beginPath();
-    ctx.moveTo(w * 0.21, h * 0.52);
-    ctx.lineTo(w * 0.24, h * 0.52);
-    ctx.lineTo(w * 0.25, h * 0.85);
-    ctx.lineTo(w * 0.2, h * 0.85);
-    ctx.closePath();
+    ctx.arc(mx, my, mr, 0, Math.PI * 2);
     ctx.fill();
 
-    // Perfil facial y cabello castaño-dorado en capas
-    ctx.fillStyle = '#f0ded0';
+    // Línea divisoria central ultra fina de tensión
+    ctx.strokeStyle = 'rgba(220, 210, 200, 0.16)';
+    ctx.lineWidth = 1.2;
     ctx.beginPath();
-    ctx.ellipse(w * 0.23, h * 0.34, w * 0.06, h * 0.115, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#b87a42';
-    ctx.strokeStyle = '#ffe5b0';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.21, h * 0.27, w * 0.075, h * 0.085, -0.1, Math.PI * 0.8, Math.PI * 2.2);
-    ctx.fill();
-    ctx.stroke();
-
-    // L LAWLIET (Derecha, postura ligeramente encorvada, camiseta manga larga blanca muy luminosa)
-    ctx.fillStyle = '#e8ecf2';
-    ctx.strokeStyle = '#9bb8e8';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.62, h);
-    ctx.lineTo(w * 0.66, h * 0.56);
-    ctx.quadraticCurveTo(w * 0.78, h * 0.45, w * 0.9, h * 0.58);
-    ctx.lineTo(w * 0.94, h);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Rostro pálido de L + característico cabello negro erizado hacia atrás y al frente
-    ctx.fillStyle = '#eff2f7';
-    ctx.beginPath();
-    ctx.ellipse(w * 0.75, h * 0.37, w * 0.056, h * 0.11, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#14151c';
-    ctx.strokeStyle = '#d4e2fa';
-    ctx.beginPath();
-    ctx.moveTo(w * 0.68, h * 0.36);
-    ctx.lineTo(w * 0.66, h * 0.22);
-    ctx.lineTo(w * 0.73, h * 0.17);
-    ctx.lineTo(w * 0.78, h * 0.14);
-    ctx.lineTo(w * 0.84, h * 0.2);
-    ctx.lineTo(w * 0.86, h * 0.34);
-    ctx.lineTo(w * 0.82, h * 0.42);
-    ctx.lineTo(w * 0.78, h * 0.32);
-    ctx.lineTo(w * 0.73, h * 0.34);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(w * 0.5, h * 0.1);
+    ctx.lineTo(w * 0.5, h * 0.72);
     ctx.stroke();
 
     ctx.restore();

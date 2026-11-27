@@ -166,18 +166,19 @@ export function getSceneArtProfile(sceneKey: SceneKey): SceneArtProfile {
     case 3: // Death Note Manzana sobre cuaderno (3D)
       return {
         ...DEFAULT_3D_HERO_PROFILE,
-        colsDesktop: 220,
-        exposure: 1.24,
-        gamma: 0.9,
-        edgeWeight: 0.5,
+        colsDesktop: 224,
+        exposure: 1.14,
+        gamma: 0.96,
+        saturation: 1.24,
+        edgeWeight: 0.52,
       };
     case 5: // Sinsajo dorado entre brasas
       return {
         ...DEFAULT_3D_HERO_PROFILE,
         colsDesktop: 224,
-        exposure: 1.24,
-        gamma: 0.9,
-        saturation: 1.38,
+        exposure: 1.08,
+        gamma: 0.98,
+        saturation: 1.24,
         edgeWeight: 0.52,
       };
     case 6: // Casco MotoGP 3D
@@ -200,33 +201,35 @@ export function getSceneArtProfile(sceneKey: SceneKey): SceneArtProfile {
         ...DEFAULT_3D_HERO_PROFILE,
         colsDesktop: 220,
         preferredMode: 'hybrid',
-        exposure: 1.24,
-        gamma: 0.92,
-        saturation: 1.42,
+        exposure: 1.08,
+        gamma: 0.98,
+        saturation: 1.26,
         edgeWeight: 0.48,
       };
     case 9: // Tres cuervos de Tris (Divergente)
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 224,
-        exposure: 1.26,
-        gamma: 0.9,
+        exposure: 1.12,
+        gamma: 0.96,
+        saturation: 1.22,
         edgeWeight: 0.54,
       };
     case 10: // BMW M3 E46
       return {
         ...DEFAULT_VEHICLE_PROFILE,
         colsDesktop: 232,
-        exposure: 1.26,
-        gamma: 0.9,
+        exposure: 1.2,
+        gamma: 0.93,
       };
     case 11: // Ryuk y manzana
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 228,
-        exposure: 1.24,
-        gamma: 0.9,
-        edgeWeight: 0.52,
+        exposure: 1.16,
+        gamma: 0.95,
+        saturation: 1.26,
+        edgeWeight: 0.54,
       };
     case 12: // Katniss y Peeta
       return {
@@ -254,8 +257,9 @@ export function getSceneArtProfile(sceneKey: SceneKey): SceneArtProfile {
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 228,
-        exposure: 1.24,
-        gamma: 0.92,
+        exposure: 1.12,
+        gamma: 0.96,
+        saturation: 1.22,
         edgeWeight: 0.56,
       };
     case 16: // Denji y Pochita
@@ -277,9 +281,10 @@ export function getSceneArtProfile(sceneKey: SceneKey): SceneArtProfile {
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 232,
-        exposure: 1.24,
-        gamma: 0.9,
-        edgeWeight: 0.54,
+        exposure: 1.14,
+        gamma: 0.95,
+        saturation: 1.24,
+        edgeWeight: 0.56,
       };
     case 19: // Diente de león y perla
       return {
@@ -299,16 +304,17 @@ export function getSceneArtProfile(sceneKey: SceneKey): SceneArtProfile {
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 228,
-        exposure: 1.24,
-        gamma: 0.92,
-        saturation: 1.38,
+        exposure: 1.08,
+        gamma: 0.98,
+        saturation: 1.22,
       };
     case 22: // Denji y Reze bajo la lluvia
       return {
         ...DEFAULT_ANIME_PROFILE,
         colsDesktop: 228,
-        exposure: 1.22,
-        gamma: 0.92,
+        exposure: 1.12,
+        gamma: 0.96,
+        saturation: 1.24,
       };
     case 23: // Ramo completo de Lycoris radiata
       return {
