@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "Para Yaiza",
+  "short_name": "Para Yaiza",
+  "description": "24 días, 24 secretos, un único destino. Calendario de Adviento artístico en ASCII para Yaiza.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090D",
+  "theme_color": "#09090D",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "./pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

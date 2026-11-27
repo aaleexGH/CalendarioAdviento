@@ -1,0 +1,55 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Credentials, secrets and local certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.secret
+.npmrc
+
+# Backups and archives
+.backups/
+backups/
+ENTREGA_FINAL/
+*.zip
+*.tar.gz
+
+# Internal QA modules, documentation, audit screenshots & puzzle spoilers (kept locally only)
+src/components/qa/
+docs/
+AGENTS.md
+ARQUITECTURA.md
+AUDITORIA_INICIAL.md
+DIRECCION_ARTISTICA.md
+ESTADO_PROYECTO.md
+INVESTIGACION_ASCII.md
+NARRATIVA.md
+PLAN.md
+ROMPECABEZAS.md
+
+# Editor directories and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
